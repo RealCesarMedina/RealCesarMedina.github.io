@@ -9,5 +9,16 @@
     "url": "./assets/docs/expectativas-inflacion-rigidez-informacional.pdf",
     "secondaryUrl": "",
     "featured": true
+  },
+  {
+    "id": 37,
+    "type": "proyecto",
+    "title": "El agotamiento del dividendo demográfico dominicano: medición, modelo de ciclo de vida y suficiencia previsional, 1992–2050",
+    "date": "2026-08-01",
+    "description": "Primera medición del dividendo demográfico dominicano con las cuentas nacionales del país (1992–2025). El estudio documenta que el aporte de la demografía al crecimiento del ingreso por habitante se agota y será negativo hacia 2035. Combina contabilidad del crecimiento, un panel internacional y un modelo de ciclo de vida, y proyecta la presión fiscal del envejecimiento y la suficiencia de las pensiones hacia 2050.",
+    "tags": ["Macroeconomía", "Dividendo Demográfico", "Crecimiento Económico", "Pensiones", "Econometría"],
+    "url": "./assets/docs/agotamiento-dividendo-demografico-dominicano.pdf",
+    "secondaryUrl": "",
+    "featured": true
   }
 ]
