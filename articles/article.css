@@ -5,6 +5,11 @@
    figuras, tablas en formato paper, barras y calendario.
    ========================================================== */
 
+/* En los artículos toda la letra va en negro, también al pasar
+   el cursor por un enlace. El vino queda solo para los datos. */
+.article-page { --ink: #000; --ink-2: #000; }
+.article-page a:hover { color: var(--ink); }
+
 /* ==========================================================
    Barra superior, siempre a la vista, para volver a Opinión
    ========================================================== */
@@ -71,7 +76,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink);
 }
 .article-title {
   margin: 0 0 18px;
@@ -89,17 +94,15 @@
   font-style: italic;
   font-size: clamp(1.14rem, 2.8vw, 1.34rem);
   line-height: 1.45;
-  color: var(--muted);
+  color: var(--ink);
   text-wrap: pretty;
 }
 .article-meta {
   margin: 0;
-  font-size: 0.86rem;
-  color: var(--muted);
+  font-size: clamp(0.77rem, 3.7vw, 0.86rem);
+  color: var(--ink);
 }
-.article-meta > * { display: inline-block; }
-.article-meta > * + *::before { content: "·"; margin: 0 0.5em 0 0.25em; }
-.article-author { font-weight: 500; color: var(--ink); }
+.article-author { font-weight: 500; }
 
 /* ==========================================================
    Texto
@@ -113,46 +116,14 @@
 }
 .article-body > p:last-child { margin-bottom: 0; }
 
-/* Capitular de tres líneas */
-.article-lede::first-letter {
-  float: left;
-  margin: 0.06em 0.05em 0 0;
-  font-size: 5.4em;
-  line-height: 0.76;
-  color: var(--accent);
-}
-@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
-  .article-lede::first-letter {
-    float: none;
-    margin: 0 0.3em 0 0;
-    font-size: inherit;
-    line-height: inherit;
-    -webkit-initial-letter: 3;
-    initial-letter: 3;
-  }
-}
-
-/* Remate: el mismo cuadro del calendario cierra el texto */
-.article-body > p:last-child::after {
-  content: "";
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-left: 0.45em;
-  background: var(--accent);
-}
-
 .article-body a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(122, 20, 22, 0.45);
+  text-decoration-color: rgba(0, 0, 0, 0.45);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-.article-body a:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
+.article-body a:hover { text-decoration-color: currentColor; }
 
 /* ==========================================================
    Figuras: título centrado arriba y fuente abajo
@@ -175,7 +146,7 @@
   font-family: var(--font-paper);
   font-size: 0.95rem;
   line-height: 1.45;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 /* Letra y colores de los datos, los mismos en todas las figuras.
@@ -237,7 +208,7 @@
   text-align: center;
   font-style: italic;
   line-height: 1.25;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 .bars-plot { display: flex; align-items: flex-end; }
 .bar {
@@ -307,7 +278,7 @@
   font-family: var(--font-paper);
   font-size: 13px;
   line-height: 1;
-  color: var(--muted);
+  color: var(--ink);
 }
 .year-row i {
   width: calc(var(--n) * (var(--dia) + var(--aire)) - var(--aire));
@@ -353,8 +324,6 @@
   .article-brand { font-size: 0.86rem; }
 
   .article-head { margin-bottom: 28px; padding-bottom: 22px; }
-  .article-author { display: block; }
-  .article-meta > .article-author + *::before { content: none; }
   .article-body > p { font-size: 1.08rem; line-height: 1.64; }
   .figure { margin: 2.2rem 0; }
 
