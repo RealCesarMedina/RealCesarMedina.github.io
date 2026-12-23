@@ -10,8 +10,21 @@ const POSTS_URL = './data/posts.json';
 const isExternal = url => /^https?:\/\//i.test(url || '');
 const isPdf = url => /\.pdf(?:$|[?#])/i.test(url || '');
 
-// Fechas "YYYY-MM-DD": el año se toma del texto para no depender de zonas horarias.
-const yearOf = iso => (String(iso || '').match(/^(\d{4})/) || [])[1] || '';
+const MONTHS = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+];
+
+// Fechas "YYYY-MM-DD": se leen del texto para no depender de zonas horarias.
+// Opinión muestra el día ("23 de diciembre de 2026"); Investigación, mes y año ("Noviembre 2026").
+const dateLabel = ({ date, type }) => {
+  const [, y, m, d] = String(date || '').match(/^(\d{4})-(\d{2})-(\d{2})/) || [];
+  const month = MONTHS[m - 1];
+  if (!month) return '';
+  return type === 'opinion'
+    ? `${Number(d)} de ${month} de ${y}`
+    : `${month[0].toUpperCase()}${month.slice(1)} ${y}`;
+};
 
 const escapeHtml = (str = '') =>
   String(str)
@@ -30,7 +43,7 @@ const renderWork = post => {
 
   const newTab = isExternal(post.url) || isPdf(post.url);
   const attrs = newTab ? ' target="_blank" rel="noopener noreferrer"' : '';
-  const kicker = [yearOf(post.date), isPdf(post.url) ? 'PDF' : ''].filter(Boolean).join(' - ');
+  const kicker = [dateLabel(post), isPdf(post.url) ? 'PDF' : ''].filter(Boolean).join(' - ');
 
   li.innerHTML = `
     <p class="work-kicker">${escapeHtml(kicker)}</p>
