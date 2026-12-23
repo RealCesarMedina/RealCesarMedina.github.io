@@ -65,9 +65,12 @@ const renderLists = posts => {
 
 /* -----------------------
    Pestañas
+   La dirección recuerda la pestaña abierta (#investigacion, #opinion),
+   así el botón Atrás y los enlaces de los artículos vuelven a ella.
    ----------------------- */
 const initTabs = () => {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const hashOf = tab => tab.id.replace('tab-', '#');
 
   const select = tab => {
     tabs.forEach(t => {
@@ -78,16 +81,25 @@ const initTabs = () => {
     });
   };
 
+  const open = tab => {
+    select(tab);
+    history.replaceState(null, '', hashOf(tab));
+  };
+
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('click', () => open(tab));
     tab.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const step = e.key === 'ArrowRight' ? 1 : tabs.length - 1;
       const next = tabs[(i + step) % tabs.length];
-      select(next);
+      open(next);
       next.focus();
     });
   });
+
+  const requested = tabs.find(tab => hashOf(tab) === location.hash);
+  if (requested) select(requested);
+  return Boolean(requested);
 };
 
 /* -----------------------
@@ -95,7 +107,7 @@ const initTabs = () => {
    ----------------------- */
 const init = async () => {
   document.getElementById('year').textContent = new Date().getFullYear();
-  initTabs();
+  const tabRequested = initTabs();
 
   let posts = [];
   try {
@@ -105,6 +117,10 @@ const init = async () => {
     console.error('Error cargando publicaciones:', e);
   }
   renderLists(posts);
+
+  if (tabRequested) {
+    document.getElementById('publicaciones').scrollIntoView({ behavior: 'instant' });
+  }
 };
 
 document.addEventListener('DOMContentLoaded', init);

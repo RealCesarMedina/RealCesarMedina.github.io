@@ -54,7 +54,8 @@ a:hover { color: var(--accent); }
 /* Fondo: biblioteca muy atenuada sobre el tono papel. Se usa un
    pseudo-elemento fijo en lugar de background-attachment: fixed,
    que no funciona bien en iOS. */
-body.home::before {
+body.home::before,
+body.article-page::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -136,6 +137,7 @@ body.home::before {
 .links a:hover { border-color: var(--accent); }
 
 /* Publicaciones */
+.works { scroll-margin-top: 24px; }
 .tabs {
   display: flex;
   gap: 28px;
