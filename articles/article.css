@@ -1,245 +1,397 @@
 /* ==========================================================
-   Vista de artículo · lectura larga
-   Hereda variables y base de ../styles.css
+   Vista de artículo
+   Hereda variables, fondo y paneles de ../styles.css.
+   Contiene la lectura y las piezas de los artículos:
+   figuras, tablas en formato paper, barras y calendario.
    ========================================================== */
 
-/* Oculta los componentes del homepage que no aplican al artículo */
-.article-page .masthead,
-.article-page .site-nav,
-.article-page .lead-article,
-.article-page .section,
-.article-page .site-footer { display: none; }
-
-/* Contenedor de columna de lectura — ancho óptimo para serif */
-.article-container {
-  width: 100%;
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
-
 /* ==========================================================
-   NAVEGACIÓN COMPACTA STICKY
+   Barra superior, siempre a la vista, para volver a Opinión
    ========================================================== */
 .article-nav {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 10;
   background: rgba(250, 249, 246, 0.92);
-  backdrop-filter: saturate(140%) blur(10px);
   -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--rule);
 }
 .article-nav-inner {
-  max-width: 1140px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 14px 32px;
+  padding: 14px 20px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 24px;
+  align-items: baseline;
+  gap: 20px;
 }
 
 .article-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--ink-2);
-  transition: color .2s ease;
+  white-space: nowrap;
 }
-.article-back:hover { color: var(--accent); }
-.article-back .back-arrow {
+.back-arrow {
   display: inline-block;
-  font-size: 14px;
+  margin-right: 6px;
   transition: transform .25s ease;
 }
 .article-back:hover .back-arrow { transform: translateX(-4px); }
 
 .article-brand {
   font-family: var(--font-display);
-  font-size: 14.5px;
-  color: var(--ink);
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  font-style: italic;
+  font-size: 0.95rem;
+  white-space: nowrap;
 }
-.article-brand em { font-style: italic; }
-.article-brand:hover { color: var(--accent); }
 
-@media (max-width: 540px) {
-  .article-nav-inner { padding: 12px 20px; gap: 14px; }
-  .article-back { font-size: 10.5px; gap: 8px; }
-  .article-back .back-text { display: none; }
-  .article-brand { font-size: 13px; }
+.article-back:focus-visible,
+.article-brand:focus-visible,
+.article-body a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* ==========================================================
-   CABECERA DEL ARTÍCULO
+   Cabecera
    ========================================================== */
-.article-hero {
-  padding: clamp(60px, 9vw, 100px) 0 clamp(40px, 5vw, 56px);
+.article-page .page { padding-top: clamp(20px, 5vw, 44px); }
+
+.article-head {
+  margin-bottom: 34px;
+  padding-bottom: 26px;
   border-bottom: 1px solid var(--rule);
 }
-
 .article-kicker {
-  font-family: var(--font-body);
+  margin: 0 0 18px;
   font-size: 11.5px;
-  letter-spacing: 0.2em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
-  font-weight: 600;
-  margin: 0 0 24px;
 }
-
 .article-title {
+  margin: 0 0 18px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-size: clamp(2.15rem, 7vw, 3.3rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
-  margin: 0 0 24px;
   color: var(--ink);
+  text-wrap: balance;
 }
-
 .article-deck {
+  margin: 0 0 26px;
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-size: clamp(1.14rem, 2.8vw, 1.34rem);
   line-height: 1.45;
-  margin: 0 0 36px;
   color: var(--muted);
-  letter-spacing: -0.005em;
+  text-wrap: pretty;
 }
-.article-deck em { font-style: italic; }
-
 .article-meta {
-  font-family: var(--font-body);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  margin: 0;
+  font-size: 0.86rem;
   color: var(--muted);
-  font-weight: 600;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
 }
-.article-meta .dot { color: var(--rule); font-weight: 400; }
+.article-meta > * { display: inline-block; }
+.article-meta > * + *::before { content: "·"; margin: 0 0.5em 0 0.25em; }
+.article-author { font-weight: 500; color: var(--ink); }
 
 /* ==========================================================
-   CUERPO DEL ARTÍCULO
-   La tipografía cambia a Fraunces (serif) — convención de
-   prensa digital seria: navegación en sans, lectura en serif.
+   Texto
    ========================================================== */
-.article-body {
-  padding: clamp(48px, 7vw, 76px) 0 clamp(72px, 10vw, 110px);
-}
-
-.article-body p {
+.article-body > p {
+  margin: 0 0 1.25em;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.18rem;
-  line-height: 1.7;
-  margin: 0 0 1.4em;
-  color: var(--ink-2);
-  letter-spacing: -0.005em;
+  font-size: 1.16rem;
+  line-height: 1.68;
+  text-wrap: pretty;
 }
-.article-body p:last-child { margin-bottom: 0; }
+.article-body > p:last-child { margin-bottom: 0; }
 
-.article-body em,
-.article-body i {
-  font-style: italic;
-  color: var(--ink);
-}
-.article-body strong {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* CAPITULAR (drop cap) — solo en artículos */
-.drop-cap {
-  font-family: var(--font-display);
+/* Capitular de tres líneas */
+.article-lede::first-letter {
   float: left;
-  font-size: 4.6em;
-  line-height: 0.85;
-  margin: 0.07em 0.08em -0.04em -0.04em;
+  margin: 0.06em 0.05em 0 0;
+  font-size: 5.4em;
+  line-height: 0.76;
   color: var(--accent);
-  font-weight: 500;
+}
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .article-lede::first-letter {
+    float: none;
+    margin: 0 0.3em 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+  }
 }
 
-@media (max-width: 600px) {
-  .drop-cap {
-    font-size: 4em;
-    margin: 0.07em 0.08em -0.04em -0.02em;
-  }
-  .article-body p {
-    font-size: 1.1rem;
-    line-height: 1.65;
-  }
+/* Remate: el mismo cuadro del calendario cierra el texto */
+.article-body > p:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.45em;
+  background: var(--accent);
+}
+
+.article-body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(122, 20, 22, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.article-body a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 /* ==========================================================
-   PULL QUOTE — cita destacada
+   Figuras: título centrado arriba y fuente abajo
    ========================================================== */
-.pull-quote {
-  margin: 56px 0;
-  padding: 36px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-}
-.pull-quote p {
+.figure { margin: 2.6rem 0; }
+
+.figure-title {
+  margin: 0 0 1.1rem;
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+  font-weight: 500;
+  font-size: 1.14rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.figure-source {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-paper);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Letra y colores de los datos, los mismos en todas las figuras.
+   Times es la letra de los papers y sus cifras miden todas lo mismo,
+   así que las columnas de números quedan alineadas. Las de Fraunces no. */
+.figure {
+  --font-paper: 'Times New Roman', Times, serif;
+  --dato:       var(--accent);
+  --dato-2:     #b97f7b;
+  --dato-base:  #e3ddd2;
+}
+.year-row .dato { --tono: var(--dato); margin-right: var(--aire); }
+.key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  background: var(--tono, var(--dato));
+}
+
+/* Tabla en formato paper: tres filetes horizontales y cifras alineadas */
+.paper-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-paper);
+  font-size: clamp(0.78rem, 3.9vw, 1.12rem);
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-kerning: none;
   color: var(--ink);
-  margin: 0;
 }
+.paper-table thead { border-bottom: 1px solid var(--ink); }
+.paper-table th,
+.paper-table td { padding: 7px 0; }
+.paper-table thead th { font-weight: 700; vertical-align: bottom; }
+.paper-table th:first-child { width: 40%; text-align: left; }
+.paper-table tbody th { font-weight: 400; }
+.paper-table td { padding-right: 26px; text-align: right; }
 
-/* ==========================================================
-   FIRMA
-   ========================================================== */
-.article-signature {
-  font-family: var(--font-display);
+/* Barras */
+.bars {
+  --alto: 8.6px; /* alto de cada unidad */
+  display: flex;
+  font-family: var(--font-paper);
+  font-size: 1.06rem;
+  color: var(--ink);
+}
+.bars-group {
+  flex: var(--n) 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bars-name {
+  margin: 0 0 14px;
+  text-align: center;
   font-style: italic;
-  font-weight: 500;
-  text-align: right;
-  font-size: 1.25rem;
-  color: var(--ink);
-  margin: 60px 0 0;
-  letter-spacing: -0.005em;
+  line-height: 1.25;
+  color: var(--ink-2);
 }
-.article-signature em { font-style: italic; }
-
-/* ==========================================================
-   PIE DEL ARTÍCULO
-   ========================================================== */
-.article-footer {
-  padding: clamp(32px, 5vw, 50px) 0;
-  border-top: 1px solid var(--rule);
+.bars-plot { display: flex; align-items: flex-end; }
+.bar {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
   text-align: center;
 }
-.article-back-link {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 4px;
-  transition: color .2s ease, border-color .2s ease;
+.bar b { font-weight: 400; margin-bottom: 5px; }
+.bar i {
+  width: 38px;
+  height: calc(var(--v) * var(--alto));
+  background: var(--tono, var(--dato));
 }
-.article-back-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.bar span {
+  position: relative;
+  align-self: stretch;
+  padding-top: 7px;
+  border-top: 1px solid var(--muted);
+}
+/* Aire entre los grupos, sin cortar la línea de base */
+.bars-group + .bars-group { --hueco: 26px; padding-left: var(--hueco); }
+.bars-group + .bars-group .bar:first-child span::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 100%;
+  width: var(--hueco);
+  border-top: inherit;
+}
+
+/* Calendario del año: una fila por mes y un cuadro por día.
+   El lado del cuadro se ajusta en pixeles enteros al ancho de la columna. */
+.year { container-type: inline-size; }
+.year-grid {
+  --dia: 16px;
+  --aire: 3px;
+  --mes: 28px;
+  width: fit-content;
+  margin: 0 auto;
+}
+@supports (width: round(down, 1cqi, 1px)) {
+  .year-grid {
+    --dia: round(down, (100cqi - var(--mes) - 30 * var(--aire) + 0.1px) / 31, 1px);
+  }
+}
+.year-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 26px;
+  margin: 0 0 1rem;
+  font-family: var(--font-paper);
+  font-size: 1.06rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.year-row {
+  display: flex;
+  align-items: center;
+  height: calc(var(--dia) + var(--aire));
+}
+.year-row span {
+  flex: 0 0 var(--mes);
+  font-family: var(--font-paper);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--muted);
+}
+.year-row i {
+  width: calc(var(--n) * (var(--dia) + var(--aire)) - var(--aire));
+  height: var(--dia);
+  background: repeating-linear-gradient(90deg,
+    var(--tono, var(--dato-base)) 0 var(--dia),
+    transparent var(--dia) calc(var(--dia) + var(--aire)));
+}
+
+/* Texto para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   Cierre
+   ========================================================== */
+.article-end {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ==========================================================
+   Pantallas pequeñas
+   ========================================================== */
+@media (max-width: 720px) {
+  .paper-table td { padding-right: 14px; }
+  .year-grid { --aire: 2px; }
+
+  /* Los períodos caben en dos líneas. Todas las etiquetas reservan
+     ese alto para que las barras compartan la misma línea de base. */
+  .bar span { min-height: calc(8px + 2.5em); }
+}
+@media (max-width: 520px) {
+  .article-nav-inner { padding: 12px 20px; gap: 14px; }
+  .article-back { font-size: 10.5px; letter-spacing: 0.12em; }
+  .article-brand { font-size: 0.86rem; }
+
+  .article-head { margin-bottom: 28px; padding-bottom: 22px; }
+  .article-author { display: block; }
+  .article-meta > .article-author + *::before { content: none; }
+  .article-body > p { font-size: 1.08rem; line-height: 1.64; }
+  .figure { margin: 2.2rem 0; }
+
+  .paper-table th:first-child { width: 29%; }
+  .paper-table td { padding-right: 5px; }
+
+  .bars { --alto: 7px; font-size: 0.94rem; }
+  .bar i { width: 26px; }
+
+  .year-keys {
+    flex-direction: column;
+    width: fit-content;
+    margin-inline: auto;
+    font-size: 1rem;
+  }
+  .year-grid { --dia: 5px; --mes: 26px; }
+  .year-row { height: calc(var(--dia) + 5px); }
+  .year-row span { font-size: 11px; }
+}
+@supports (width: round(down, 1cqi, 1px)) {
+  @media (max-width: 520px) {
+    .year-grid { --dia: round(down, (100cqi - var(--mes) - 30 * var(--aire) + 0.1px) / 31, 1px); }
+  }
+}
+
+/* ==========================================================
+   Impresión
+   ========================================================== */
+.key, .bar i, .year-row i {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  forced-color-adjust: none;
+}
+@media print {
+  .article-nav, .article-end, .footer, .article-page::before { display: none !important; }
+  .article-page { background: none; }
+  .article-page .page { max-width: none; padding: 0; }
+  .article-page .card { border: 0; box-shadow: none; padding: 0; }
+  .figure { break-inside: avoid; }
 }
