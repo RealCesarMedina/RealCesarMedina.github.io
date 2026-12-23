@@ -20,5 +20,16 @@
     "url": "./assets/docs/agotamiento-dividendo-demografico-dominicano.pdf",
     "secondaryUrl": "",
     "featured": true
+  },
+  {
+    "id": 38,
+    "type": "opinion",
+    "title": "Veinticinco días de intereses",
+    "date": "2026-12-23",
+    "description": "El Presupuesto de 2027 ahorra lo justo para pagar veinticinco días de intereses. El resto del año se cubre con más deuda.",
+    "tags": ["Política Fiscal", "Presupuesto", "Deuda Pública"],
+    "url": "./articles/veinticinco-dias-de-intereses.html",
+    "secondaryUrl": "",
+    "featured": true
   }
 ]
